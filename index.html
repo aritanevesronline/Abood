@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For my dearest ♡</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Press+Start+2P&display=swap');
+
+        :root {
+            --navy: #100d43;
+            --purple: #28143d;
+            --pink: #f0cce2;
+            --light-pink: #ffe6f4;
+            --accent: #e89acb;
+            --text: #fff0fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 15px;
+            overflow-x: hidden;
+            font-family: 'Quicksand', sans-serif;
+            background:
+                radial-gradient(ellipse at 20% 20%, #59316e 0%, transparent 45%),
+                radial-gradient(ellipse at 80% 80%, #49234f 0%, transparent 45%),
+                #1c102c;
+            color: var(--text);
+        }
+
+        /* BACKGROUND STARS */
+
+        #stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            color: #e9b5ed;
+            animation: twinkle 3s infinite ease-in-out;
+            text-shadow: 0 0 12px #f4a8f9;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: .25;
+                transform: scale(.8);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* MAIN WINDOW */
+
+        .window {
+            width: min(760px, 100%);
+            position: relative;
+            z-index: 1;
+            border-radius: 22px;
+            border: 3px solid #100c4d;
+            background: var(--pink);
+            overflow: hidden;
+            box-shadow:
+                0 0 0 2px #b87abf,
+                0 20px 70px #08051c99,
+                0 0 45px #d38ad933;
+            animation: appear .8s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* TITLE BAR */
+
+        .header {
+            height: 65px;
+            display: flex;
+            align-items: center;
+            padding: 0 22px;
+            gap: 15px;
+            background: var(--navy);
+            border-bottom: 2px solid #a87ab9;
+        }
+
+        .mascot {
+            font-size: 30px;
+            filter: drop-shadow(0 0 8px #f6a8e7);
+        }
+
+        .header h1 {
+            flex: 1;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+            font-weight: 400;
+            color: #f9d5f1;
+            line-height: 1.8;
+        }
+
+        .close {
+            background: none;
+            border: none;
+            color: #f5bce9;
+            font-size: 27px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .close:hover {
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        /* CONTENT AREA */
+
+        .content {
+            position: relative;
+            padding: 45px 40px 30px;
+            background:
+                radial-gradient(ellipse at top left, #fff4fb66, transparent 60%),
+                linear-gradient(140deg, #f3d4e6, #ebc4df);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #815184;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        /* CARD GRID */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        /* INDIVIDUAL CARDS */
+
+        .card {
+            position: relative;
+            min-height: 155px;
+            border-radius: 18px;
+            border: 2px solid #b68acb;
+            background:
+                radial-gradient(circle at 50% 0%, #443078, transparent 70%),
+                linear-gradient(145deg, #21164f, #100c3d);
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 15px 8px;
+            overflow: hidden;
+            box-shadow:
+                0 6px 12px #47204c30,
+                inset 0 0 15px #ffffff0b;
+            transition: transform .35s ease,
+                box-shadow .35s ease,
+                border-color .35s ease;
+        }
+
+        .card::before {
+            content: "✧";
+            position: absolute;
+            top: 9px;
+            left: 12px;
+            font-size: 12px;
+            color: #f2b4e9;
+            opacity: .65;
+        }
+
+        .card::after {
+            content: "✧";
+            position: absolute;
+            bottom: 8px;
+            right: 12px;
+            font-size: 12px;
+            color: #f2b4e9;
+            opacity: .65;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #ffe0fa;
+            box-shadow:
+                0 12px 25px #49205e55,
+                0 0 18px #eea8df77;
+        }
+
+        .card:active {
+            transform: translateY(-2px) scale(.97);
+        }
+
+        .emoji {
+            font-size: 35px;
+            filter: drop-shadow(0 3px 5px #00000044);
+            transition: transform .35s;
+        }
+
+        .card:hover .emoji {
+            transform: scale(1.2) rotate(-8deg);
+        }
+
+        .card h2 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 8px;
+            font-weight: 400;
+            color: #ffe4f7;
+            text-align: center;
+            line-height: 2;
+        }
+
+        .card p {
+            font-size: 10px;
+            color: #e4c8ed;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            padding: 5px 15px 25px;
+            text-align: center;
+            color: #945f96;
+            font-size: 15px;
+            letter-spacing: 5px;
+        }
+
+        /* MODAL */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            background: #100824bb;
+            backdrop-filter: blur(7px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: .3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            width: min(430px, 100%);
+            background: linear-gradient(145deg, #f8dcec, #eac1df);
+            border: 3px solid #a878bd;
+            border-radius: 22px;
+            padding: 35px;
+            text-align: center;
+            color: #36204f;
+            box-shadow: 0 15px 60px #08051c99;
+            transform: translateY(20px) scale(.95);
+            transition: .35s;
+            position: relative;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-emoji {
+            font-size: 55px;
+            margin-bottom: 18px;
+        }
+
+        .modal h2 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 11px;
+            line-height: 2;
+            margin-bottom: 20px;
+            color: #4a2867;
+        }
+
+        .modal p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: #63446f;
+            margin-bottom: 25px;
+        }
+
+        .modal button {
+            border: none;
+            border-radius: 30px;
+            background: #251653;
+            color: #ffe6f5;
+            padding: 12px 28px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .modal button:hover {
+            background: #68417d;
+            transform: scale(1.05);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 17px;
+            background: none !important;
+            color: #704b7e !important;
+            font-size: 22px;
+            padding: 0 !important;
+        }
+
+        /* FLOATING PETALS */
+
+        .petal {
+            position: fixed;
+            top: -30px;
+            pointer-events: none;
+            z-index: 0;
+            animation: fall linear forwards;
+            opacity: .7;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(400deg);
+                opacity: 0;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 550px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .content {
+                padding: 30px 15px 20px;
+            }
+
+            .grid {
+                gap: 12px;
+            }
+
+            .card {
+                min-height: 125px;
+                padding: 10px 4px;
+            }
+
+            .emoji {
+                font-size: 28px;
+            }
+
+            .card h2 {
+                font-size: 7px;
+            }
+
+            .card p {
+                font-size: 9px;
+            }
+
+            .header h1 {
+                font-size: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="stars"></div>
+
+    <div class="window">
+
+        <header class="header">
+            <div class="mascot">🐱</div>
+            <h1>For my dearest ♡</h1>
+            <button class="close" onclick="closeWindow()">×</button>
+        </header>
+
+        <main class="content">
+
+            <div class="subtitle">
+                A little something, just for you ♡
+            </div>
+
+            <div class="grid">
+
+                <button class="card" onclick="openMessage('sad')">
+                    <div class="emoji">🥺</div>
+                    <h2>Click me when...</h2>
+                    <p>you're having a bad day</p>
+                </button>
+
+                <button class="card" onclick="openMessage('happy')">
+                    <div class="emoji">😊</div>
+                    <h2>Click me when...</h2>
+                    <p>you're happy</p>
+                </button>
+
+                <button class="card" onclick="openMessage('miss')">
+                    <div class="emoji">💗</div>
+                    <h2>Click me when...</h2>
+                    <p>you miss me</p>
+                </button>
+
+                <button class="card" onclick="openMessage('reassurance')">
+                    <div class="emoji">🥹</div>
+                    <h2>Click me when...</h2>
+                    <p>you need reassurance</p>
+                </button>
+
+                <button class="card" onclick="openMessage('sleep')">
+                    <div class="emoji">💤</div>
+                    <h2>Click me when...</h2>
+                    <p>you can't sleep</p>
+                </button>
+
+                <button class="card" onclick="openMessage('laugh')">
+                    <div class="emoji">😂</div>
+                    <h2>Click me when...</h2>
+                    <p>you need a laugh</p>
+                </button>
+
+                <button class="card" onclick="openMessage('overwhelmed')">
+                    <div class="emoji">🌷</div>
+                    <h2>Click me when...</h2>
+                    <p>you're overwhelmed</p>
+                </button>
+
+                <button class="card" onclick="openMessage('motivation')">
+                    <div class="emoji">🌟</div>
+                    <h2>Click me when...</h2>
+                    <p>you need motivation</p>
+                </button>
+
+                <button class="card" onclick="openMessage('hug')">
+                    <div class="emoji">🤗</div>
+                    <h2>Click me when...</h2>
+                    <p>you need a hug</p>
+                </button>
+
+            </div>
+        </main>
+
+        <footer class="footer">
+            ✧ · · · ♡ · · · ✧
+        </footer>
+
+    </div>
+
+    <!-- MESSAGE POPUP -->
+
+    <div class="modal-overlay" id="modal" onclick="outsideClose(event)">
+        <div class="modal">
+            <button class="modal-close" onclick="closeMessage()">×</button>
+            <div class="modal-emoji" id="modalEmoji">💗</div>
+            <h2 id="modalTitle">A little reminder</h2>
+            <p id="modalText"></p>
+            <button onclick="closeMessage()">I'll keep this in mind ♡</button>
+        </div>
+    </div>
+
+
+    <script>
+
+        // BACKGROUND STARS
+
+        const starContainer = document.getElementById('stars');
+
+        if (starContainer) {
+            for (let i = 0; i < 65; i++) {
+                const star = document.createElement('span');
+                star.className = 'star';
+                star.textContent = Math.random() > .5 ? '✦' : '·';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.fontSize = (8 + Math.random() * 14) + 'px';
+                star.style.animationDelay = Math.random() * 4 + 's';
+                starContainer.appendChild(star);
+            }
+        }
+
+        // PERSONAL MESSAGES
+
+
+        const messages = {
+
+            sad: {
+                emoji: '🥺',
+                title: "It's okay to feel sad",
+                texts: [
+                    'I wish I could make every bad thing disappear my love... But until then, please remember that you are loved, appreciated, and never a burden. ♡',
+                    'Abood, you don\'t have to pretend to be okay. It\'s alright to have difficult days. Take it one day at a time.',
+                    'Even on your worst days, you are still someone worth loving. Never doubt that.',
+                    'I hope tomorrow is a little kinder to you. Until then, please be gentle with yourself.',
+                    'You don\'t have to carry everything alone. It\'s okay to lean on the people who care about you, even if it seems complicated at first ^^'
+                ]
+            },
+
+            happy: {
+                emoji: '🌸',
+                title: 'Look at you go!',
+                texts: [
+                    'I hope you know how wonderful it is to see you happy. You deserve a million reasons to smile!',
+                    'Please keep this moment somewhere in your heart. You deserve all the happiness in the world Abood.',
+                    'I hope your happiness stays with you for a long, long time my love~♡',
+                    'Whatever happened today, I hope you know you deserve to feel this good everyday of your life! You deserve the universe hun',
+                    'If I could save this moment forever, I would. Seeing you happy is something worth celebrating! Your smile makes me smile ^^'
+                ]
+            },
+
+            miss: {
+                emoji: '💗',
+                title: 'A little closer',
+                texts: [
+                    'If I could, I would teleport right next to you. Until science figures that out, consider this a tiny reminder that I am is thinking about you ♡',
+                    'Distance is just a number. It doesn\'t change how much you mean for me my love!',
+                    'I hope this little message makes you feel a little closer, even from 5k km away!',
+                    'Some people are worth every km between them. You are one of those people. I am glad we met in that silly game!',
+                    'Imagine me sending you the biggest kiss from wherever I am right now!',
+                    'I might not be around right now but I assure you that I am most likely thinking about you at this exact moment!',
+                    'Look at the sky! Send me a heart and I will do the same <3'
+                ]
+            },
+
+            reassurance: {
+                emoji: '🫂',
+                title: "You're doing enough",
+                texts: [
+                    'You don\'t need to be perfect. You don\'t need to have everything figured out. Take your time my love. I will be here to help you in every step of the way!',
+                    'You are not a disappointment. You are a person learning, growing, and doing their best. We are all living for the first time! Its normal to make mistakes hun!',
+                    'It\'s okay if things take longer than expected!! Your pace is still valid Abood!',
+                    'I hope you never feel like you have to become someone else to be appreciated. I love you the way you are, Abdulelah <3 '
+                ]
+            },
+
+            sleep: {
+                emoji: '🌙',
+                title: 'Sweet dreams',
+                texts: [
+                    'Put everything aside for a little while. Tomorrow is another day. Rest well, okay? Lets meet in your dreams :3',
+                    'Close your eyes and let today become yesterday. A new chapter awaits you tomorrow, so prepare yourself because you deserve a peaceful night.',
+                    'I hope your dreams are filled with lovely things and that tomorrow greets you gently! Call me when you wake up, I want to hear your voice <3',
+                    'No more worrying about tomorrow for now. You have done enough today!!!',
+                    'Sending a little star your way. May it keep you company until morning in my place! ✨'
+                ]
+            },
+
+            laugh: {
+                emoji: '😂',
+                title: 'A very important message',
+                texts: [
+                    'I regret to inform you that you are legally obligated to accept at least one (1) virtual forehead kiss. There is no appeal process or refund...',
+                    'Breaking news: You have been selected for absolutely no reason to receive this extremely important message. Congratulations.',
+                    'This is your daily reminder that you are a certified dummy!!!!',
+                    'I have conducted extensive research and concluded that you need a snack... Probably not wrong, right my starving lil boyfriend?',
+                    'If you are reading this, you have officially wasted approximately five seconds. Worth it.'
+                ]
+            },
+
+            overwhelmed: {
+                emoji: '🌷',
+                title: 'One thing at a time',
+                texts: [
+                    'Breathe. You don\'t need to solve everything today. Take a little break and be kind to yourself love.',
+                    'You are allowed to pause. The world can wait a little hun.',
+                    'Try taking things one small step at a time. You don\'t need to see the whole staircase to be able to climb it!',
+                    'It\'s okay to ask for help. You don\'t have to figure everything out by yourself. No one really does babe-',
+                    'For now, just focus on the next little thing. That is enough. Everything else comes later Abood <3'
+                ]
+            },
+
+            motivation: {
+                emoji: '⭐',
+                title: 'I believe in you',
+                texts: [
+                    'Look how far you\'ve already come! Don\'t forget how capable you are! The finishing line is approaching ;)',
+                    'You have overcome difficult days before. I believe you can face this one too! You are my strong boyfriend after all!',
+                    'You don\'t need to be fearless to be brave. Just keep going at your own pace and everything will fall into place hun!',
+                    'Your efforts matter, even when the results aren\'t immediate! Life takes time my love!',
+                    'One day, you might look back and be proud that you didn\'t give up on yourself! Til then, I will believe in your for the both of us :3'
+                ]
+            },
+
+            hug: {
+                emoji: '🤗',
+                title: 'Sending you a hug!',
+                texts: [
+                    'Imagine the biggest, warmest hug ever. You deserve to feel cared for, always. ♡',
+                    'Consider this a little reminder that I am is rooting for you my love!',
+                    'A tiny virtual hug, just for Abood! No explanation needed.',
+                    'If today has been difficult, I hope you find a little comfort in this message. I love you hun.',
+                    'Here is a pocket-sized hug to keep with you whenever you need one.'
+                ]
+            }
+        };
+
+
+        // OPEN AND CLOSE MESSAGES
+
+        const previousMessages = {};
+
+        function openMessage(type) {
+            const category = messages[type];
+
+            if (!category) return;
+
+            let randomIndex;
+
+            // Avoid showing the same message twice in a row
+            do {
+                randomIndex = Math.floor(Math.random() * category.texts.length);
+            } while (
+                category.texts.length > 1 &&
+                randomIndex === previousMessages[type]
+            );
+
+            previousMessages[type] = randomIndex;
+
+            document.getElementById('modalEmoji').textContent = category.emoji;
+            document.getElementById('modalTitle').textContent = category.title;
+            document.getElementById('modalText').textContent = category.texts[randomIndex];
+
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeMessage() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        function outsideClose(event) {
+            if (event.target.id === 'modal') {
+                closeMessage();
+            }
+        }
+
+        function closeWindow() {
+            document.querySelector('.window').style.display = 'none';
+        }
+
+        // FALLING PETALS
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.textContent = Math.random() > .5 ? '🌸' : '✧';
+
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.fontSize = (10 + Math.random() * 12) + 'px';
+            petal.style.animationDuration = (7 + Math.random() * 8) + 's';
+
+            document.body.appendChild(petal);
+
+            setTimeout(() => petal.remove(), 15000);
+        }
+
+        setInterval(createPetal, 1800);
+
+    </script>
+
+
+</body>
+
+</html>
